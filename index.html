@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Girbi | Store your harvest. Sell when the price is right.</title>
+<meta name="description" content="Solar powered storage hubs and a free marketplace that connect farmers in Northwest Nigeria to buyers and investors.">
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#0E3B24;--gr:#1F8A4C;--grl:#E6F3EA;--yl:#F5A623;--yll:#FFF1D6;--ink:#1A1F1C;--mut:#5A635E;--rl:#D9DED9;--pn:#F4F6F3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:'Montserrat',Arial,sans-serif;color:var(--ink);background:#fff;font-size:16px;line-height:1.55}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,16px)}
+header{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--rl);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;color:var(--dk)}
+.brand img{height:44px}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mut)}
+.links a.on,.links a:hover{color:var(--dk)}
+.menu{display:none;background:none;border:2px solid var(--rl);font:inherit;font-weight:700;padding:8px 14px;cursor:pointer}
+@media(max-width:820px){.menu{display:block}.links{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:16px max(5vw,16px);border-bottom:2px solid var(--rl)}.links.open{display:flex}}
+.btn{display:inline-block;background:var(--yl);color:var(--dk);font-weight:800;padding:14px 24px;text-decoration:none;border:none;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+.btn.g{background:var(--dk);color:#fff}
+.btn.o{background:transparent;border:2px solid var(--dk)}
+section.band{padding:64px 0}
+.dark{background:var(--dk);color:#fff}
+.dark .s{color:#C7D6CC}
+h1{font-size:clamp(36px,5.5vw,60px);line-height:1.08;margin:0 0 18px;color:var(--dk);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 16px;color:var(--dk);font-weight:800}
+.dark h2{color:#fff}
+h3{font-size:21px;margin:0 0 8px;color:var(--dk);font-weight:800}
+.tag{display:inline-block;background:var(--yl);color:var(--dk);font-weight:700;font-size:14px;padding:6px 14px;margin:0 0 16px}
+.s{color:var(--mut);margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-block:56px}
+.hero p.lead{font-size:19px;color:var(--mut);margin:0 0 28px}
+.hero .imgs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.hero .imgs img{width:100%;height:420px;object-fit:cover}
+.hero .imgs img:last-child{margin-top:60px;height:360px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .imgs img{height:240px}.hero .imgs img:last-child{height:200px;margin-top:30px}}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}
+@media(max-width:820px){.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--pn);border-top:8px solid var(--gr);padding:28px}
+.card.y{border-color:var(--yl)}.card.d{border-color:var(--dk)}
+.num{font-size:44px;font-weight:800;line-height:1;margin:0 0 14px;color:var(--gr)}
+.step{border-top:4px solid #3E6E52;padding-top:22px;position:relative}
+.step::before{content:"";position:absolute;left:0;top:-14px;width:24px;height:24px;border-radius:50%;background:var(--yl)}
+.step p{font-size:22px;font-weight:800;margin:0}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.ticks li{padding-left:28px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:0;top:8px;width:12px;height:12px;background:var(--yl)}
+video{width:100%;border:6px solid var(--yl);background:#000}
+.price{font-size:40px;font-weight:800;margin:0;line-height:1}
+form{display:grid;gap:14px;max-width:620px}
+label{font-weight:700;font-size:14px;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--rl);background:#fff;width:100%}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.checks label{display:flex;align-items:center;gap:8px;font-weight:600;border:2px solid var(--rl);padding:8px 12px;cursor:pointer}
+.checks input{width:auto}
+.ad{border:2px dashed var(--rl);color:var(--mut);text-align:center;padding:22px;font-size:14px;margin:0 0 28px}
+.farmers{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.fc{border:2px solid var(--rl);padding:20px;cursor:pointer;background:#fff;text-align:left;font:inherit}
+.fc:hover{border-color:var(--gr)}
+.av{width:72px;height:72px;border-radius:50%;background:var(--gr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;margin:0 0 14px;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--grl);color:var(--dk);font-size:13px;font-weight:700;padding:4px 10px}
+.empty{background:var(--pn);padding:40px;text-align:center}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tm .ph{aspect-ratio:1;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;color:#fff;margin:0 0 12px}
+.note{background:var(--yll);border-left:8px solid var(--yl);padding:16px 20px;margin:20px 0}
+.ok{background:var(--grl);border-left:8px solid var(--gr);padding:16px 20px}
+footer{background:var(--dk);color:#C7D6CC;padding:40px 0;margin-top:0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none;margin-right:18px;color:#fff;font-weight:600}
+.page{display:none}.page.on{display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><img src="img/logo.png" alt="Girbi logo">Girbi</a>
+<button class="menu" id="menu" aria-label="Open menu">Menu</button>
+<nav class="links" id="links">
+<a href="#home">Home</a><a href="#join">For farmers</a><a href="#farmers">Farmers</a><a href="#investors">Investors</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav></div></header>
+
+<main>
+<!-- HOME -->
+<div class="page" id="p-home">
+<div class="wrap hero">
+<div>
+<p class="tag">Solar powered storage for farmers</p>
+<h1>Store your harvest. Sell when the price is right.</h1>
+<p class="lead">Solar powered storage hubs and a free marketplace that connect farmers in Northwest Nigeria to buyers and investors.</p>
+<div class="row"><a class="btn" href="#join">Join as a farmer</a><a class="btn o" href="#farmers">Browse farmers</a></div>
+</div>
+<div class="imgs"><img src="img/hub.jpg" alt="3D model of the Girbi solar storage hub among farm fields" style="object-position:center 60%"><img src="img/coldroom.jpg" alt="Workers loading produce into a solar powered cold room"></div>
+</div>
+
+<section class="band dark"><div class="wrap g2">
+<div><p class="tag">The problem</p><h2>Farmers sell below the market price because they have nowhere to store.</h2></div>
+<p class="s" style="font-size:18px">Smallholder farmers in Kano, Katsina, Kaduna and Sokoto sell at harvest when prices crash, or watch their crops rot.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<p class="tag">How it works</p><h2>Three steps for every farmer</h2>
+<div class="g3" style="margin-top:36px">
+<div class="step"><p>Store at harvest.</p></div>
+<div class="step"><p>Sell when prices recover.</p></div>
+<div class="step"><p>Grow with investors.</p></div>
+</div></div></section>
+
+<section class="band" style="background:var(--pn)"><div class="wrap g2">
+<div>
+<p class="tag">The Girbi hub</p><h2>Storage for every kind of crop</h2>
+<ul class="ticks">
+<li>Runs fully on rooftop solar, with no diesel</li>
+<li>Cold rooms keep tomatoes, peppers and other perishable products for weeks</li>
+<li>Hermetic stores, bulk silos and warehouses keep grain</li>
+<li>A controlled atmosphere room keeps onions for months</li>
+</ul>
+</div>
+<video src="img/hub-tour.mp4" controls preload="metadata" playsinline poster="img/hub.jpg" aria-label="40 second video tour of the Girbi solar storage hub"></video>
+</div></section>
+
+<section class="band"><div class="wrap g3">
+<div class="card"><h3>Free farmer profile</h3><p class="s">Every farmer gets a free profile with farm location and products.</p></div>
+<div class="card y"><h3>Sell directly</h3><p class="s">Farmers sell directly to local and international buyers, bypassing middlemen.</p></div>
+<div class="card d"><h3>Meet investors</h3><p class="s">A premium plan connects farmers to local and international investors.</p></div>
+</div></section>
+</div>
+
+<!-- JOIN -->
+<div class="page" id="p-join"><section class="band"><div class="wrap">
+<p class="tag">For farmers</p>
+<div id="step1">
+<h2>Create your free Girbi account</h2>
+<p class="s" style="margin-bottom:28px">Step 1 of 2: your details</p>
+<form id="f1">
+<label>Full name<input id="fn" required autocomplete="name"></label>
+<label>Phone number<input id="ph" type="tel" required autocomplete="tel"></label>
+<label>State<select id="st" required><option value="">Choose your state</option><option>Kano</option><option>Katsina</option><option>Kaduna</option><option>Sokoto</option><option>Kebbi</option><option>Zamfara</option><option>Jigawa</option></select></label>
+<label>LGA<input id="lga" required></label>
+<label>Password<input id="pw" type="password" required minlength="6" autocomplete="new-password"></label>
+<button class="btn g" type="submit">Continue</button>
+</form>
+</div>
+<div id="step2" hidden>
+<h2>Tell us about your farm</h2>
+<p class="s" style="margin-bottom:28px">Step 2 of 2: farm details</p>
+<form id="f2">
+<label>Farm name<input id="farm" required></label>
+<label>Village or town<input id="vil" required></label>
+<div><p style="font-weight:700;font-size:14px;margin:0 0 8px">Products you grow</p><div class="checks" id="prods"></div></div>
+<label>Farm size<input id="size" placeholder="For example, 3 hectares"></label>
+<label>About your farm<textarea id="desc" rows="3"></textarea></label>
+<label>Profile photo (optional)<input id="pic" type="file" accept="image/*"></label>
+<div class="row"><button class="btn o" type="button" id="back">Back</button><button class="btn g" type="submit">Create my profile</button></div>
+</form>
+</div>
+</div></section></div>
+
+<!-- FARMERS -->
+<div class="page" id="p-farmers"><section class="band"><div class="wrap">
+<p class="tag">Farmers</p><h2>Find farmers and buy direct</h2>
+<p class="s" style="margin-bottom:24px">Connecting with farmers is free for buyers.</p>
+<div class="ad">Advert space</div>
+<div class="row" style="margin-bottom:28px">
+<input id="q" placeholder="Search by name or village" style="max-width:320px">
+<select id="fp" style="max-width:220px"><option value="">All products</option></select>
+<select id="fs" style="max-width:200px"><option value="">All states</option><option>Kano</option><option>Katsina</option><option>Kaduna</option><option>Sokoto</option><option>Kebbi</option><option>Zamfara</option><option>Jigawa</option></select>
+</div>
+<div class="farmers" id="list"></div>
+</div></section></div>
+
+<!-- PROFILE -->
+<div class="page" id="p-profile"><section class="band"><div class="wrap" id="prof"></div></section></div>
+
+<!-- INVESTORS -->
+<div class="page" id="p-investors">
+<section class="band dark"><div class="wrap g2">
+<div><p class="tag">Investor Connect</p><h2>Connect your farm to local and international investors.</h2><p class="s" style="font-size:18px">A premium plan for farmers who want to grow.</p></div>
+<div style="background:#fff;color:var(--ink);padding:32px"><p class="price" style="color:var(--dk)">₦50,000</p><p class="s" style="margin:6px 0 20px">a year</p><a class="btn" href="#checkout">Subscribe</a></div>
+</div></section>
+</div>
+
+<!-- CHECKOUT -->
+<div class="page" id="p-checkout"><section class="band"><div class="wrap">
+<h2>Investor Connect checkout</h2>
+<div class="note">Payments are not live yet. This page is a placeholder.</div>
+<p class="price">₦50,000 <span class="s" style="font-size:18px">a year</span></p>
+</div></section></div>
+
+<!-- PRICING -->
+<div class="page" id="p-pricing"><section class="band"><div class="wrap">
+<p class="tag">Pricing</p><h2>Simple pricing</h2>
+<div class="g3" style="margin-top:32px">
+<div class="card"><p class="price" style="color:var(--gr)">₦5,000</p><p class="s" style="margin:6px 0 16px;font-weight:600">a month</p><h3>Storage subscription</h3><p class="s">Cold rooms, hermetic stores, controlled atmosphere rooms, bulk silos and warehouses</p></div>
+<div class="card y"><p class="price" style="color:#C27D0E">₦50,000</p><p class="s" style="margin:6px 0 16px;font-weight:600">a year</p><h3>Investor Connect</h3><p class="s">Premium access to local and international investors</p></div>
+<div class="card d"><p class="price" style="color:var(--dk)">Free</p><p class="s" style="margin:6px 0 16px">&nbsp;</p><h3>Market connection</h3><p class="s">Farmers sell directly to local and international buyers, bypassing middlemen</p></div>
+</div></div></section></div>
+
+<!-- ABOUT -->
+<div class="page" id="p-about"><section class="band"><div class="wrap">
+<p class="tag">About us</p><h2>The Girbi team</h2>
+<p class="s" style="margin-bottom:32px">Girbi means harvest in Hausa. We are starting in Kaita LGA, Katsina State.</p>
+<div class="team" id="team"></div>
+</div></section></div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact"><section class="band"><div class="wrap">
+<p class="tag">Contact</p><h2>Talk to us</h2>
+<p class="s" style="margin-bottom:24px">Email: [add email] · Phone: [add phone]</p>
+<form id="fc">
+<label>Name<input id="cn" required></label>
+<label>Email or phone<input id="ce" required></label>
+<label>Message<textarea id="cm" rows="4" required></textarea></label>
+<button class="btn g" type="submit">Send message</button>
+<div id="cok" class="ok" hidden>Thank you. This form is not connected yet, so please also reach us by email or phone above.</div>
+</form>
+</div></section></div>
+</main>
+
+<footer><div class="wrap">
+<div><p style="margin:0 0 8px;color:#fff;font-weight:800;font-size:20px">Girbi</p><p style="margin:0">Storage and preservation for farmers in Northwest Nigeria.</p></div>
+<div><a href="#home">Home</a><a href="#join">For farmers</a><a href="#farmers">Farmers</a><a href="#investors">Investors</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</div></footer>
+
+<script>
+{
+const PRODUCTS=['Maize','Tomatoes','Onions','Peppers','Rice','Sorghum','Millet','Beans','Other'];
+const TEAM=[['Samuel Oluwatofunmi','Team lead','#1F8A4C'],['Nafisat Raji','Design lead','#F5A623'],['Timothy Ayelagbe','Engineering','#0E3B24'],['Sulaiman Hamisu','Business lead','#1F8A4C'],['Halimah Awuofefo','Community engagement','#F5A623']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>n.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const load=()=>{try{return JSON.parse(localStorage.getItem('girbi_farmers')||'[]')}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem('girbi_farmers',JSON.stringify(a))}catch(e){}};
+let draft={};
+
+$('prods').innerHTML=PRODUCTS.map(p=>`<label><input type="checkbox" value="${p}">${p}</label>`).join('');
+$('fp').innerHTML+=PRODUCTS.map(p=>`<option>${p}</option>`).join('');
+$('team').innerHTML=TEAM.map(([n,r,c])=>`<div class="tm"><div class="ph" style="background:${c}">${ini(n)}</div><h3 style="font-size:18px">${n}</h3><p class="s" style="color:var(--gr);font-weight:700">${r}</p></div>`).join('');
+
+$('menu').onclick=()=>$('links').classList.toggle('open');
+
+$('f1').onsubmit=e=>{e.preventDefault();draft={name:$('fn').value.trim(),phone:$('ph').value.trim(),state:$('st').value,lga:$('lga').value.trim()};$('step1').hidden=true;$('step2').hidden=false;scrollTo(0,0)};
+$('back').onclick=()=>{$('step2').hidden=true;$('step1').hidden=false};
+$('f2').onsubmit=e=>{
+ e.preventDefault();
+ const prods=[...$('prods').querySelectorAll('input:checked')].map(i=>i.value);
+ const fin=photo=>{
+  const f={...draft,id:Date.now().toString(36),farm:$('farm').value.trim(),village:$('vil').value.trim(),products:prods,size:$('size').value.trim(),desc:$('desc').value.trim(),photo};
+  const a=load();a.unshift(f);save(a);$('f1').reset();$('f2').reset();$('step2').hidden=true;$('step1').hidden=false;location.hash='profile-'+f.id;
+ };
+ const file=$('pic').files[0];
+ if(file){const r=new FileReader();r.onload=()=>fin(r.result);r.readAsDataURL(file)}else fin('');
+};
+
+const avatar=f=>`<div class="av">${f.photo?`<img src="${esc(f.photo)}" alt="">`:esc(ini(f.name))}</div>`;
+function list(){
+ const q=$('q').value.toLowerCase(),p=$('fp').value,s=$('fs').value;
+ const all=load();
+ const a=all.filter(f=>(!q||(f.name+' '+f.village+' '+f.farm).toLowerCase().includes(q))&&(!p||f.products.includes(p))&&(!s||f.state===s));
+ $('list').innerHTML=a.length?a.map(f=>`<button class="fc" data-id="${esc(f.id)}">${avatar(f)}<h3>${esc(f.name)}</h3><p class="s">${esc(f.village)}, ${esc(f.lga)}, ${esc(f.state)}</p><div class="chips">${f.products.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></button>`).join('')
+ :`<div class="empty" style="grid-column:1/-1"><h3>${all.length?'No farmers match your search':'No farmers yet'}</h3><p class="s" style="margin:8px 0 18px">${all.length?'Try another product or state.':'Be the first farmer on Girbi.'}</p><a class="btn" href="#join">Join as a farmer</a></div>`;
+ $('list').querySelectorAll('.fc').forEach(b=>b.onclick=()=>location.hash='profile-'+b.dataset.id);
+}
+['q','fp','fs'].forEach(i=>$(i).oninput=list);
+
+function profile(id){
+ const f=load().find(x=>x.id===id);
+ if(!f){$('prof').innerHTML='<h2>Farmer not found</h2><a class="btn" href="#farmers">Back to farmers</a>';return}
+ $('prof').innerHTML=`<a href="#farmers" class="s" style="font-weight:700">Back to farmers</a>
+ <div class="g2" style="margin-top:24px;align-items:start">
+ <div>${avatar(f).replace('class="av"','class="av" style="width:120px;height:120px;font-size:40px"')}<h2>${esc(f.name)}</h2><p class="s" style="font-size:18px">${esc(f.farm)}</p>
+ <div class="note"><b>Farm location</b><br>${esc(f.village)}, ${esc(f.lga)} LGA, ${esc(f.state)} State</div>
+ ${f.size?`<p><b>Farm size:</b> ${esc(f.size)}</p>`:''}${f.desc?`<p>${esc(f.desc)}</p>`:''}</div>
+ <div class="card"><h3>Products</h3><div class="chips" style="margin-bottom:24px">${f.products.length?f.products.map(x=>`<span class="chip">${esc(x)}</span>`).join(''):'<span class="s">No products listed yet</span>'}</div>
+ <h3>Contact farmer</h3><p class="s" style="margin-bottom:8px">Free for buyers</p><p style="font-size:22px;font-weight:800;margin:0">${esc(f.phone)}</p></div></div>
+ <div class="ad" style="margin-top:32px">Advert space</div>`;
+}
+
+function route(){
+ const h=(location.hash||'#home').slice(1);
+ const [pg,id]=h.startsWith('profile-')?['profile',h.slice(8)]:[h,null];
+ const ok=document.getElementById('p-'+pg)?pg:'home';
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+ok));
+ document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ok));
+ $('links').classList.remove('open');
+ if(ok==='farmers')list();
+ if(ok==='profile')profile(id);
+ scrollTo(0,0);
+}
+$('fc').onsubmit=e=>{e.preventDefault();$('cok').hidden=false;e.target.reset()};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
